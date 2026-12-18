@@ -215,7 +215,7 @@ class EmailContentSensor(Entity):
     @staticmethod
     def get_msg_subject(email_message):
         """Decode the message subject."""
-        decoded_header = email.header.decode_header(email_message["Subject"])
+        decoded_header = email.header.decode_header(email_message.get("Subject", ""))
         header = email.header.make_header(decoded_header)
         return str(header)
 
